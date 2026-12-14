@@ -637,6 +637,10 @@ body.dark .site-header {
   transform: translate(-50%, -50%) scale(1.06);
 }
 
+.content-social {
+  margin-top: 1.5rem;
+}
+
 .content-next {
   margin-top: 1.5rem;
 }
