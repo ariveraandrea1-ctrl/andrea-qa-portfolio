@@ -17,6 +17,42 @@ themeToggle.addEventListener('click', () => {
   themeText.textContent = isDark ? 'Modo claro' : 'Modo oscuro';
 });
 
+// Video de la sección "Contenido con IA": muestra la portada de YouTube y
+// solo carga el reproductor cuando alguien hace clic, para que la página no se ponga lenta.
+document.querySelectorAll('.video-embed').forEach((container) => {
+  if (container.dataset.orientation === 'horizontal') {
+    container.classList.add('video-embed--horizontal');
+  }
+
+  const videoId = (container.dataset.youtubeId || '').trim();
+  if (!videoId) return;
+
+  const poster = document.createElement('button');
+  poster.type = 'button';
+  poster.className = 'video-embed__poster';
+  poster.setAttribute('aria-label', 'Reproducir video');
+
+  const thumbnail = document.createElement('img');
+  thumbnail.src = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+  thumbnail.alt = 'Portada del video promocional hecho con IA';
+  thumbnail.loading = 'lazy';
+
+  const playIcon = document.createElement('span');
+  playIcon.className = 'video-embed__play';
+
+  poster.append(thumbnail, playIcon);
+  container.replaceChildren(poster);
+
+  poster.addEventListener('click', () => {
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
+    iframe.title = 'Video promocional hecho con IA';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    iframe.allowFullscreen = true;
+    container.replaceChildren(iframe);
+  });
+});
+
 const form = document.getElementById('contact-form');
 const statusMessage = document.getElementById('form-status');
 
