@@ -444,6 +444,51 @@ body.dark .site-header {
   margin-top: 2.2rem;
 }
 
+.games-section {
+  margin-top: 2.2rem;
+}
+
+.games-intro {
+  margin: -0.4rem 0 1.2rem;
+  max-width: 760px;
+  color: var(--muted);
+}
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.game-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 14px;
+  margin-bottom: 1.1rem;
+  display: block;
+}
+
+.game-card h4 {
+  margin: 0 0 0.5rem;
+  font-size: 1.3rem;
+}
+
+.game-card .feature-list li {
+  margin-bottom: 0.4rem;
+}
+
+.game-card .project-meta {
+  margin: 1rem 0 1.2rem;
+}
+
 .repos-header h3 {
   margin: 0 0 1.2rem;
   font-size: 1.4rem;
