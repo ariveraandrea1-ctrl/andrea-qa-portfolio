@@ -53,6 +53,16 @@ document.querySelectorAll('.video-embed').forEach((container) => {
   });
 });
 
+// Si se reproduce un video, pausa los demás
+const pageVideos = document.querySelectorAll('.video-embed video');
+pageVideos.forEach((video) => {
+  video.addEventListener('play', () => {
+    pageVideos.forEach((other) => {
+      if (other !== video) other.pause();
+    });
+  });
+});
+
 const form = document.getElementById('contact-form');
 const statusMessage = document.getElementById('form-status');
 
